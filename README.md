@@ -1,13 +1,20 @@
 # Pterodactyl Web Eggs
 
-A collection of Pterodactyl eggs for running web applications.
+A collection of Pterodactyl eggs for running web applications. Each egg has its own repository with the full documentation; this repository holds the current egg files in one place.
 
 ## Available Eggs
 
-| Egg | Description | Stack |
-|-----|-------------|-------|
-| [pterodactyl-nginx-egg](https://github.com/Ym0T/pterodactyl-nginx-egg) | Full-featured PHP web server | Nginx + PHP 8.x |
-| [pterodactyl-rust-web-egg](https://github.com/Ym0T/pterodactyl-rust-web-egg) | Rust web applications | Rust Toolchain |
+| Egg | Use case | Stack | Egg file |
+|-----|----------|-------|----------|
+| [pterodactyl-nginx-egg](https://github.com/Ym0T/pterodactyl-nginx-egg) | PHP websites, WordPress, static sites | Nginx + PHP 8.2 – 8.6 | [egg-nginx-v3.json](egg-nginx-v3.json) |
+| [pterodactyl-nginx-nodejs-egg](https://github.com/Ym0T/pterodactyl-nginx-nodejs-egg) (Beta) | Node.js apps and static builds | Nginx + Node.js 22, 24, 26 | [egg-nginx-nodejs.json](egg-nginx-nodejs.json) |
+| [pterodactyl-rust-web-egg](https://github.com/Ym0T/pterodactyl-rust-web-egg) | Rust web applications | Rust stable / nightly | [pterodactyl-egg-rust-web.json](pterodactyl-egg-rust-web.json) |
+
+### Installation
+
+1. Download the egg file from the table above
+2. In your Pterodactyl panel, go to **Nests** and import it with **Import Egg**
+3. Create a new server with the egg
 
 ---
 
@@ -17,39 +24,74 @@ A versatile egg featuring Nginx, PHP 8.x, WordPress, Git, Composer, Cronjob, ion
 
 ### Features
 
-- **PHP Versions**: 8.2, 8.3, 8.4, 8.5
+- **PHP Versions**: 8.6, 8.5, 8.4, 8.3 (security-only), 8.2 (security-only)
 - **WordPress**: Optional WordPress installation
-- **Composer**: Auto-install PHP dependencies
-- **Git Module**: Auto `git pull` on restart
-- **Cronjob**: Container-native cron engine
+- **Composer**: Installs packages from `composer.json` or a fallback variable
 - **ionCube Loader**: Auto-detected for encrypted PHP
-- **Certbot**: SSL certificates via DNS-01 challenge
-- **Cloudflare Tunnel**: Secure tunnel support
-- **Auto-Update**: Differential updates via Tavuru API
+- **Static / SPA mode**: Nginx without PHP-FPM for Angular, React, Vue & co.
+- **PHP and Nginx settings in the panel**: Memory limit, upload size, OPcache, PHP-FPM workers and more
 - **Multi-arch**: AMD64 & ARM64
+
+### Docker Images
+
+| Image | PHP |
+|-------|-----|
+| `ghcr.io/ym0t/pterodactyl-nginx-egg:8.6-latest` | 8.6 |
+| `ghcr.io/ym0t/pterodactyl-nginx-egg:8.5-latest` | 8.5 |
+| `ghcr.io/ym0t/pterodactyl-nginx-egg:8.4-latest` | 8.4 |
+| `ghcr.io/ym0t/pterodactyl-nginx-egg:8.3-latest` | 8.3 (security-only) |
+| `ghcr.io/ym0t/pterodactyl-nginx-egg:8.2-latest` | 8.2 (security-only) |
 
 ### What Gets Updated
 
 | Updated | Not Updated |
 |---------|-------------|
-| modules/ | www/ (user content) |
-| nginx/ | uploads |
-| php/ | databases |
+| modules/ | www/ (your website) |
+| nginx/ | nginx/conf.d/default.conf |
+| php/ | |
+| start-modules.sh | |
+
+---
+
+## Pterodactyl Nginx Node.js Egg (Beta)
+
+Nginx in front of your Node.js app, or Nginx serving the build of your static site.
+
+### Features
+
+- **Node.js**: 22, 24 and 26 with npm, pnpm, Yarn (Corepack) and Bun
+- **Server mode**: Nginx forwards to your app (Next.js, Nuxt, NestJS, Express, ...) with WebSockets, streaming and real visitor IPs
+- **Static mode**: Nginx serves your build output (Vite, React, Vue, Angular, Astro, ...) with SPA fallback
+- **Install and build on startup**: Package manager detected from your project, install skipped when nothing changed
+- **Without Nginx**: Optional, your app then listens on the server port itself
+- **Multi-arch**: AMD64 & ARM64
+
+### Docker Images
+
+| Image | Node.js |
+|-------|---------|
+| `ghcr.io/ym0t/pterodactyl-nginx-nodejs-egg:26-latest` | 26 (Active LTS) |
+| `ghcr.io/ym0t/pterodactyl-nginx-nodejs-egg:24-latest` | 24 (Maintenance LTS, default) |
+| `ghcr.io/ym0t/pterodactyl-nginx-nodejs-egg:22-latest` | 22 (Maintenance LTS until April 2027) |
+
+### What Gets Updated
+
+| Updated | Not Updated |
+|---------|-------------|
+| modules/ | app/ (your app) |
+| nginx/ | nginx/conf.d/default.conf |
 | start-modules.sh | |
 
 ---
 
 ## Pterodactyl Rust Web Egg
 
-An egg for running Rust web applications with pre-installed Rust toolchain.
+An egg for running Rust web applications with a pre-installed Rust toolchain.
 
 ### Features
 
-- **Rust Toolchain**: cargo, clippy, rustfmt pre-installed
-- **Docker Images**: Stable & Nightly variants
-- **Log Cleaner**: Auto cleanup of old logs
-- **Cloudflare Tunnel**: Secure tunnel support
-- **Auto-Update**: Differential updates via Tavuru API
+- **Rust Toolchain**: cargo, clippy and rustfmt pre-installed
+- **Stable & Nightly**: Choose the toolchain with the Docker image
 
 ### Docker Images
 
@@ -62,20 +104,22 @@ An egg for running Rust web applications with pre-installed Rust toolchain.
 
 | Updated | Not Updated |
 |---------|-------------|
-| modules/ | app/, src/ |
-| start-modules.sh | Cargo.toml |
-| | data/, logs/ |
+| modules/ | app/ (your app) |
+| start-modules.sh | |
 
 ---
 
 ## Common Features
 
-Both eggs share these capabilities:
+All eggs share these capabilities:
 
-- **Auto-Update System**: Smart differential updates that only download changed files
+- **Auto-Update**: Signed differential updates via the open-source [GitHub Version API](https://github.com/Ym0T/github-version-api), only changed files are downloaded
+- **Git Module**: Deploy from a Git repository and `git pull` on every start
+- **Cronjob**: Container-native cron engine
+- **Certbot**: SSL certificates via DNS-01 challenge
 - **Cloudflare Tunnel**: Expose your server without port forwarding
-- **Log Management**: Automatic cleanup of old logs and temp files
-- **User Data Protection**: Updates never touch user content or application data
+- **LogCleaner**: Automatic cleanup of old logs and temp files
+- **User Data Protection**: Updates never touch your website, your app or your Nginx server block
 
 ### Auto-Update Configuration
 
@@ -88,5 +132,4 @@ Both eggs share these capabilities:
 
 ## License
 
-- Nginx Egg: [MIT License](https://choosealicense.com/licenses/mit/)
-- Rust Egg: [GPL-3.0 License](https://choosealicense.com/licenses/gpl-3.0/)
+All eggs are released under the [MIT License](https://choosealicense.com/licenses/mit/).
