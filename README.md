@@ -8,7 +8,7 @@ A collection of Pterodactyl eggs for running web applications. Each egg has its 
 |-----|----------|-------|----------|
 | [pterodactyl-nginx-egg](https://github.com/Ym0T/pterodactyl-nginx-egg) | PHP websites, WordPress, static sites | Nginx + PHP 8.2 – 8.6 | [egg-nginx-v3.json](egg-nginx-v3.json) |
 | [pterodactyl-nginx-nodejs-egg](https://github.com/Ym0T/pterodactyl-nginx-nodejs-egg) (Beta) | Node.js apps and static builds | Nginx + Node.js 22, 24, 26 | [egg-nginx-nodejs.json](egg-nginx-nodejs.json) |
-| [pterodactyl-rust-web-egg](https://github.com/Ym0T/pterodactyl-rust-web-egg) | Rust web applications | Rust stable / nightly | [pterodactyl-egg-rust-web.json](pterodactyl-egg-rust-web.json) |
+| [pterodactyl-rust-web-egg](https://github.com/Ym0T/pterodactyl-rust-web-egg) | Rust web applications | Rust stable / nightly | [egg-rust-web.json](egg-rust-web.json) |
 
 ### Installation
 
