@@ -133,3 +133,11 @@ All eggs share these capabilities:
 ## License
 
 All eggs are released under the [MIT License](https://choosealicense.com/licenses/mit/).
+
+<br>
+
+<div align="center">
+
+Eggs by [Ym0T](https://github.com/Ym0T)
+
+</div>
