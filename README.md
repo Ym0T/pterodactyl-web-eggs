@@ -30,6 +30,7 @@ A versatile egg featuring Nginx, PHP 8.x, WordPress, Git, Composer, Cronjob, ion
 - **ionCube Loader**: Auto-detected for encrypted PHP
 - **Static / SPA mode**: Nginx without PHP-FPM for Angular, React, Vue & co.
 - **PHP and Nginx settings in the panel**: Memory limit, upload size, OPcache, PHP-FPM workers and more
+- **Real visitor IP**: Cloudflare IP ranges updated automatically, your own proxies through `NGINX_TRUSTED_IPS`
 - **Multi-arch**: AMD64 & ARM64
 
 ### Docker Images
@@ -64,6 +65,7 @@ Nginx in front of your Node.js app, or Nginx serving the build of your static si
 - **Static mode**: Nginx serves your build output (Vite, React, Vue, Angular, Astro, ...) with SPA fallback
 - **Install and build on startup**: Package manager detected from your project, install skipped when nothing changed
 - **Without Nginx**: Optional, your app then listens on the server port itself
+- **Real visitor IP**: Cloudflare IP ranges updated automatically, your own proxies through `NGINX_TRUSTED_IPS`
 - **Multi-arch**: AMD64 & ARM64
 
 ### Docker Images
